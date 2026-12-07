@@ -27,7 +27,7 @@
 - name: Install openjdk-11-jre, maven, git - Raspbian
   when:
     - ansible_distribution == 'Debian'
-    - ansible_lsb.id == 'Raspbian'
+    - ansible_facts['lsb']['id'] | default('') == 'Raspbian'
   block:
     - name: Do apt update with allow release info change
       command: apt-get update --allow-releaseinfo-change
